@@ -186,3 +186,21 @@ require("lualine").setup({
 
 -- C++ language support
 vim.lsp.enable("clangd")
+
+-- Make the cursor easy to find
+vim.o.cursorline = true
+vim.o.cursorcolumn = true
+
+vim.api.nvim_set_hl(0, "CursorLine", { bg = "#fff1a8" })
+vim.api.nvim_set_hl(0, "CursorColumn", { bg = "#fff1a8" })
+vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#d00000", bold = true })
+vim.api.nvim_set_hl(0, "Cursor", { fg = "#ffffff", bg = "#d00000" })
+
+vim.o.guicursor = "n-v-c:block-Cursor,i-ci:ver30-Cursor,r-cr:hor20-Cursor"
+  .. ",a:blinkwait500-blinkon500-blinkoff500"
+
+-- Switch splits with h j k l
+vim.keymap.set("n", "h", "<C-w>h", { desc = "Go to left split" })
+vim.keymap.set("n", "j", "<C-w>j", { desc = "Go to lower split" })
+vim.keymap.set("n", "k", "<C-w>k", { desc = "Go to upper split" })
+vim.keymap.set("n", "l", "<C-w>l", { desc = "Go to right split" })
